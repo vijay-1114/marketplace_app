@@ -1,0 +1,50 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <h1>Edit Profile</h1>
+      <%= form_with model: @user,
+                    url: profile_path,
+                    method: :patch do |f| %>
+        <div class="field">
+          <%= f.text_field :first_name,
+              placeholder: "First Name",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.text_field :last_name,
+              placeholder: "Last Name",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.text_field :phone,
+              placeholder: "Phone Number",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.text_area :bio,
+              rows: 5,
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.text_field :skills,
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.text_field :country,
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.file_field :avatar %>
+        </div>
+        <%= f.submit "Update Profile",
+            class: "signup-btn" %>
+        <%= link_to "Back to Home",
+          root_path,
+          class: "back-btn profile-btn" %>
+      <% end %>
+    </div>
+  </div>
+</div>

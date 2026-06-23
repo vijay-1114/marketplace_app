@@ -1,0 +1,28 @@
+<div class="login-page">
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h1>Deliver Order</h1>
+
+      <%= form_with model: [:seller, @order] do |f| %>
+
+        <%= f.text_area :delivery_notes,
+            rows: 5,
+            class: "form-input",
+            placeholder: "Delivery notes" %>
+
+        <%= f.file_field :delivered_files,
+            multiple: true %>
+
+        <%= f.submit "Deliver",
+            class: "signup-btn" %>
+
+      <% end %>
+
+    </div>
+
+  </div>
+
+</div>

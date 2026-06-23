@@ -1,0 +1,39 @@
+<div class="login-page">
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h1>Rate Seller</h1>
+
+      <%= form_with model: [@order, @review] do |f| %>
+
+        <div class="field">
+
+          <%= f.label :rating %>
+
+          <%= f.select :rating,
+              [1,2,3,4,5],
+              {},
+              class: "form-input" %>
+
+        </div>
+
+        <div class="field">
+
+          <%= f.text_area :comment,
+              rows: 5,
+              class: "form-input" %>
+
+        </div>
+
+        <%= f.submit "Submit Review",
+            class: "signup-btn" %>
+
+      <% end %>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,29 @@
+<div class="login-page">
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h1>Order Requirements</h1>
+
+      <%= form_with model: [@order, @requirement] do |f| %>
+
+        <div class="field">
+
+          <%= f.text_area :details,
+              rows: 8,
+              class: "form-input",
+              placeholder: "Enter project requirements..." %>
+
+        </div>
+
+        <%= f.submit "Submit Requirements",
+            class: "signup-btn" %>
+
+      <% end %>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,31 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <h1>Seller Dashboard</h1>
+      <p>
+        Welcome,
+        <strong><%= current_user.first_name %></strong>
+      </p>
+      <hr>
+      <p>
+        Total Services:
+        <strong><%= @services.count %></strong>
+      </p>
+      <%= link_to "Create New Service",
+          new_seller_service_path,
+          class: "signup-btn profile-btn" %>
+          
+      <%= link_to "Manage Services",
+          seller_services_path,
+          class: "back-btn profile-btn" %>
+
+      <%= link_to "Manage Orders",
+          seller_orders_path,
+          class: "signup-btn profile-btn" %>
+
+      <%= link_to "Back To Home",
+          root_path,
+          class: "back-btn profile-btn" %>
+    </div>
+  </div>
+</div>

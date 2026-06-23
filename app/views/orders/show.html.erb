@@ -1,0 +1,7 @@
+<h3>Delivered Files</h3>
+<% @order.delivered_files.each do |file| %>=
+  <%= link_to file.filename,
+      rails_blob_path(file,
+      disposition: "attachment") %>
+  <br>
+<% end %>

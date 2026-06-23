@@ -1,0 +1,50 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="page-header">
+        <h1>Create Service</h1>
+      </div>
+      <%= form_with model: [:seller, @service] do |f| %>
+        <div class="field">
+          <%= f.text_field :title,
+              placeholder: "Service Title",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.text_area :description,
+              placeholder: "Description",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.number_field :price,
+              placeholder: "Price",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.number_field :delivery_days,
+              placeholder: "Delivery Days",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.select :status,
+              Service.statuses.keys.map { |s| [s.titleize, s] },
+              {},
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.label :images %>
+          <%= f.file_field :images,
+              multiple: true,
+              class: "form-input" %>
+        </div>
+        <div class="top-actions">
+          <%= link_to " Back to Home",
+              root_path,
+              class: "back-home-btn" %>
+          <%= f.submit "Create Service",
+              class: "signup-btn" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

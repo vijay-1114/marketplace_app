@@ -1,0 +1,29 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <h1>Forgot Password</h1>
+      <p class="page-description">
+        Enter your email address and we'll send you a password reset link.
+      </p>
+      <%= form_for(resource,
+                   as: resource_name,
+                   url: password_path(resource_name),
+                   html: { method: :post }) do |f| %>
+        <%= render "devise/shared/error_messages",
+                   resource: resource %>
+        <div class="field">
+          <%= f.email_field :email,
+              autofocus: true,
+              placeholder: "Email Address",
+              class: "form-input" %>
+        </div>
+        <%= f.submit "Send Reset Link",
+            class: "signup-btn" %>
+      <% end %>
+      <div class="bottom-link">
+        <%= link_to "Back to Login",
+            new_user_session_path %>
+      </div>
+    </div>
+  </div>
+</div>

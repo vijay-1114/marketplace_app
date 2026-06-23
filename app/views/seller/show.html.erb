@@ -1,0 +1,51 @@
+<!-- app/views/sellers/show.html.erb -->
+
+<div class="login-page">
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <% if @seller.avatar.attached? %>
+
+        <%= image_tag @seller.avatar,
+            width: 150,
+            height: 150 %>
+
+      <% end %>
+
+      <h1>
+        <%= @seller.first_name %>
+        <%= @seller.last_name %>
+      </h1>
+
+      <p>
+        <%= @seller.bio %>
+      </p>
+
+      <p>
+        Skills:
+        <%= @seller.skills %>
+      </p>
+
+      <p>
+        Country:
+        <%= @seller.country %>
+      </p>
+
+      <hr>
+
+      <h2>Services</h2>
+
+      <% @services.each do |service| %>
+
+        <p>
+
+          <%= link_to service.title,
+              service_path(service) %>
+
+        </p>
+      <% end %>
+    </div>
+  </div>
+</div>

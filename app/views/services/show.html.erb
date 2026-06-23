@@ -1,0 +1,63 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="page-header">
+        <h1><%= @service.title %></h1>
+      </div>
+      <% @service.images.each do |image| %>
+        <%= image_tag image,
+            width: 300,
+            height: 200 %>
+      <% end %>
+      <p>
+        <strong>Price:</strong>
+        ₹<%= @service.price %>
+      </p> 
+      <p>
+        <strong>Delivery:</strong>
+        <%= @service.delivery_days %> Days
+      </p>
+      <p>
+        <strong>Description:</strong>
+      </p>
+      <p>
+        <%= @service.description %>
+      </p>
+      <p>
+        <strong>Seller:</strong>
+        <%= @service.user.first_name %>
+        <%= @service.user.last_name %>
+      </p>
+      <hr>
+
+      <h2>Reviews</h2>
+      <% @service.reviews.each do |review| %>
+        <div class="review-box">
+          <strong>
+            <%= review.user.first_name %>
+          </strong>
+          ⭐ <%= review.rating %>/5
+          <p>
+            <%= review.comment %>
+          </p>
+        </div>
+      <% end %>
+      <div class="top-actions">
+        <%= button_to "Add To Cart",
+            cart_items_path(
+              service_id: @service.id
+            ),
+            method: :post,
+            class: "signup-btn profile-btn" %>
+
+        <%= link_to " Back to Home",
+            root_path,
+            class: "back-home-btn1" %>
+      </div>
+      <%= link_to "View Seller Profile",
+        seller_path(@service.user),
+        class: "signup-btn" 
+      %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="card-header">
+        <h1>Create Service</h1>
+        <%= link_to "✕",
+            seller_services_path,
+            class: "close-btn" %>
+      </div>
+      <%= form_with model: [:seller, @service] do |f| %>
+        <div class="field">
+          <%= f.text_field :title,
+              placeholder: "Service Title",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.text_area :description,
+              placeholder: "Service Description",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.number_field :price,
+              placeholder: "Price",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.number_field :delivery_days,
+              placeholder: "Delivery Days",
+              class: "form-input" %>
+        </div>
+        <div class="field">
+          <%= f.text_field :category,
+              placeholder: "Category",
+              class: "form-input" %>
+        </div>
+        <%= f.submit "Create Service",
+            class: "signup-btn" %>
+      <% end %>
+    </div>
+  </div>
+</div>

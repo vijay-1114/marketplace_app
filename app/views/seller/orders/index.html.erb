@@ -1,0 +1,81 @@
+<div class="login-page">
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h1>Manage Orders</h1>
+
+      <% if @orders.empty? %>
+
+        <p>No orders found.</p>
+
+      <% else %>
+
+        <% @orders.each do |order| %>
+
+          <div class="service-item">
+
+            <h3>
+              <%= order.service.title %>
+            </h3>
+
+            <p>
+              Buyer:
+              <%= order.buyer.first_name %>
+              <%= order.buyer.last_name %>
+            </p>
+
+            <p>
+              Price:
+              ₹<%= order.price %>
+            </p>
+
+            <p>
+              Status:
+              <strong>
+                <%= order.status.titleize %>
+              </strong>
+            </p>
+
+            <% if order.pending? %>
+
+              <%= button_to "Accept Order",
+                  seller_order_path(order,
+                  status: :accepted),
+                  method: :patch,
+                  class: "signup-btn" %>
+
+            <% end %>
+
+            <% if order.accepted? || order.in_progress? %>
+
+              <%= button_to "Deliver Order",
+                  seller_order_path(order,
+                  status: :delivered),
+                  method: :patch,
+                  class: "signup-btn" %>
+
+            <% end %>
+
+            <% if order.accepted? || order.in_progress? %>
+
+              <%= link_to "Deliver Order",
+                  seller_order_path(order),
+                  class: "signup-btn" %>
+
+            <% end %>
+
+            <hr>
+
+          </div>
+
+        <% end %>
+
+      <% end %>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  buyer: one
+  seller: one
+  service: one
+  price: 9.99
+  status: 1
+
+two:
+  buyer: two
+  seller: two
+  service: two
+  price: 9.99
+  status: 1

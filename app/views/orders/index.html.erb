@@ -1,0 +1,37 @@
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="page-header">
+        <h1>My Order</h1>
+      </div>
+      <% @orders.each do |order| %>
+        <div class="service-card">
+          <h3>
+            <%= order.service.title %>
+          </h3>
+          <p>
+            ₹<%= order.price %>
+          </p>
+          <p>
+            Status:
+            <%= order.status.titleize %>
+          </p>
+          <p>
+            Seller:
+            <%= order.seller.first_name %>
+          </p>
+          <% unless order.order_requirement.present? %>
+            <%= link_to "Submit Requirements",
+                new_order_requirement_path(order),
+                class: "signup-btn" %>
+          <% end %>
+        </div>
+        <% if order.delivered? && order.review.nil? %>
+          <%= link_to "Rate Seller",
+              new_order_review_path(order),
+              class: "signup-btn" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</div>

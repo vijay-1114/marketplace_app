@@ -1,0 +1,80 @@
+<div class="login-page">
+
+  <nav class="navbar">
+    <div class="logo">
+      Marketplace
+    </div>
+
+    <div class="nav-links">
+      <a href="#">Products</a>
+      <a href="#">How it Works</a>
+      <a href="#">Pricing</a>
+      <a href="#">Help Center</a>
+    </div>
+
+    <div class="auth-links">
+      <%= link_to "Log In", new_user_session_path %>
+    </div>
+  </nav>
+
+  <div class="login-container">
+
+    <div class="login-card">
+
+      <h1>Create Account</h1>
+
+      <%= form_for(resource,
+                   as: resource_name,
+                   url: registration_path(resource_name)) do |f| %>
+
+        <%= render "devise/shared/error_messages",
+                   resource: resource %>
+
+        <div class="field">
+          <%= f.text_field :first_name,
+              placeholder: "First Name",
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.text_field :last_name,
+              placeholder: "Last Name",
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.text_field :phone,
+              placeholder: "Phone Number",
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.email_field :email,
+              placeholder: "Email Address",
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.password_field :password,
+              placeholder: "Password",
+              class: "form-input" %>
+        </div>
+
+        <div class="field">
+          <%= f.password_field :password_confirmation,
+              placeholder: "Confirm Password",
+              class: "form-input" %>
+        </div>
+
+        <%= f.submit "Create Account",
+            class: "signup-btn" %>
+
+      <% end %>
+      
+      <div class="bottom-link">
+        <%= link_to "Already have an account?",
+            new_user_session_path %>
+      </div>
+    </div>
+  </div>
+</div> class
